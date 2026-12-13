@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="T554 GGUF & Safetensors VRAM / License Inspector — Zero-copy 2 MB header-slicing inspector for .gguf, .safetensors, and HuggingFace config.json computing exact weights + GQA KV-cache VRAM and commercial license posture offline.">
+  <title>T554 · GGUF &amp; Safetensors VRAM / License Inspector</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="https://navigatorslab.com/GGUF-VRAM-Inspector" aria-label="Back to NavigatorsLab Catalog">
+          <span class="brand-mark" aria-hidden="true">NL</span>
+          <span class="brand-copy">
+            <strong>NavigatorsLab</strong>
+            <small>Local Silicon Bench</small>
+          </span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="id-strip">
+          <span class="id-chip">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>T554</span>
+          </span>
+          <span class="absorbed-chip" title="Absorbs T557 Model License Check & T563 Model Memory Profile">+T557/+T563</span>
+          <span class="port-chip">PORT 5653</span>
+        </div>
+      </div>
+
+      <div class="topmeta">
+        <span class="airgap-pill" title="Enforced via CSP: default-src 'none'. Reads only first 2 MB via File.slice() locally — zero bytes ever leave this tab.">
+          <span class="airgap-dot" aria-hidden="true"></span>
+          <span>CSP: default-src 'none' · 0 B Egress</span>
+        </span>
+        <div class="score-badge" aria-label="v2 Artifact Score 94 out of 100">
+          <span class="score-label">v2 SCORE</span>
+          <strong class="score-value">94</strong>
+          <small class="score-max">/100</small>
+        </div>
+        <a class="all-link" href="https://navigatorslab.com/GGUF-VRAM-Inspector">NavigatorsLab ↗ <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-main">
+        <div class="hero-emblem" aria-hidden="true">
+          <svg class="silicon-svg" viewBox="0 0 80 80" width="80" height="80" focusable="false">
+            <rect x="3" y="3" width="74" height="74" rx="12" fill="#0d121d" stroke="#26344d" stroke-width="1.5"/>
+            <!-- Package solder pins -->
+            <line x1="16" y1="3" x2="16" y2="8" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="28" y1="3" x2="28" y2="8" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="40" y1="3" x2="40" y2="8" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="52" y1="3" x2="52" y2="8" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="64" y1="3" x2="64" y2="8" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="16" y1="72" x2="16" y2="77" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="28" y1="72" x2="28" y2="77" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="40" y1="72" x2="40" y2="77" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="52" y1="72" x2="52" y2="77" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="64" y1="72" x2="64" y2="77" stroke="#3b82f6" stroke-width="1.6"/>
+            <line x1="3" y1="22" x2="8" y2="22" stroke="#10b981" stroke-width="1.6"/>
+            <line x1="3" y1="40" x2="8" y2="40" stroke="#10b981" stroke-width="1.6"/>
+            <line x1="3" y1="58" x2="8" y2="58" stroke="#10b981" stroke-width="1.6"/>
+            <!-- GPU Compute Die -->
+            <rect x="11" y="13" width="35" height="54" rx="5" fill="#121a2a" stroke="#3b82f6" stroke-width="1.4"/>
+            <rect x="16" y="19" width="7" height="10" rx="1.5" fill="#3b82f6"/>
+            <rect x="25" y="19" width="7" height="10" rx="1.5" fill="#2563eb"/>
+            <rect x="34" y="19" width="7" height="10" rx="1.5" fill="#3b82f6"/>
+            <rect x="16" y="33" width="7" height="10" rx="1.5" fill="#1d4ed8"/>
+            <rect x="25" y="33" width="7" height="10" rx="1.5" fill="#38bdf8"/>
+            <rect x="34" y="33" width="7" height="10" rx="1.5" fill="#1d4ed8"/>
+            <rect x="16" y="47" width="7" height="14" rx="1.5" fill="#10b981"/>
+            <rect x="25" y="47" width="16" height="14" rx="1.5" fill="#16243d" stroke="#38bdf8" stroke-width="1"/>
+            <!-- Stacked HBM / VRAM Memory Banks -->
+            <rect x="51" y="13" width="18" height="54" rx="4" fill="#0b0f18" stroke="#334566" stroke-width="1.2"/>
+            <!-- Thermal limit threshold line -->
+            <line x1="49" y1="22" x2="71" y2="22" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <!-- Stacked VRAM dies filling cleanly to thermal threshold -->
+            <rect x="54" y="54" width="12" height="9" rx="1.5" fill="#10b981"/>
+            <rect x="54" y="42" width="12" height="9" rx="1.5" fill="#3b82f6"/>
+            <rect x="54" y="30" width="12" height="9" rx="1.5" fill="#fbbf24"/>
+            <rect x="54" y="23" width="12" height="4" rx="1" fill="#fb7185"/>
+          </svg>
+        </div>
+
+        <div class="hero-copy">
+          <p class="kicker">Local AI Plumbing <span aria-hidden="true">/</span> Wave 2 Elite #5 <span aria-hidden="true">/</span> T554 (+T557 +T563)</p>
+          <h1>GGUF &amp; Safetensors VRAM / License Inspector</h1>
+          <p class="lede">Zero-copy <code>File.slice(0, 2 MB)</code> binary header parser for local <code>.gguf</code> v2/v3 and <code>.safetensors</code> checkpoints plus HuggingFace <code>config.json</code>. Inspect 45+ GB models in &lt;10ms with zero RAM blowup to compute exact weights + GQA KV-cache VRAM across 7 GPUs and audit commercial licenses offline.</p>
+          <div class="cap-bar" aria-label="Inspector capabilities">
+            <span class="cap-chip"><span class="cap-dot dot-cobalt" aria-hidden="true"></span>2 MB Zero-Copy GGUF v2/v3 &amp; Safetensors Reader</span>
+            <span class="cap-chip"><span class="cap-dot dot-gold" aria-hidden="true"></span>T563 Exact GQA KV-Cache (FP16/Q8/Q4)</span>
+            <span class="cap-chip"><span class="cap-dot dot-coral" aria-hidden="true"></span>T557 Commercial License Gate</span>
+            <span class="cap-chip"><span class="cap-dot dot-emerald" aria-hidden="true"></span>7-GPU Fit Matrix &amp; SARIF 2.1.0</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-proof" aria-label="Zero-copy local execution proof">
+        <div class="proof-card">
+          <span class="proof-label">Zero-Copy Silicon Telemetry</span>
+          <p>Dropping a 45 GB <code>.gguf</code> reads <strong>only the first 2 MB</strong> via <code>File.slice()</code> directly in browser memory — zero uploads, zero disk copies, enforced by <code>CSP: default-src 'none'</code>.</p>
+        </div>
+      </aside>
+    </header>
+
+    <section class="input-deck" id="input-deck" aria-labelledby="deck-title">
+      <div class="deck-head">
+        <div class="deck-title-group">
+          <p class="eyebrow">Thermal Die Ingestion Deck</p>
+          <h2 id="deck-title">Drop a .gguf, .safetensors, or HuggingFace config.json</h2>
+        </div>
+        <div class="deck-actions">
+          <button class="btn btn-quiet" id="load-sample" type="button">Load Sample ↺</button>
+          <button class="btn btn-cobalt-outline" id="download-gguf-fixture" type="button">Download Real .gguf Header Fixture ↓</button>
+          <button class="btn btn-quiet" id="download-st-fixture" type="button">Download .safetensors Fixture ↓</button>
+          <button class="btn btn-quiet" id="clear-btn" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone" role="region" aria-label="Zero-copy local model dropzone">
+        <div class="dropzone-copy">
+          <strong class="dropzone-title">Zero-Copy Binary Header Dropzone (<code>.gguf</code> · <code>.safetensors</code> · <code>config.json</code>)</strong>
+          <span class="dropzone-sub">Reads only bytes <code>0..2 MB</code> via <code>file.slice(0, 2097152)</code> — safe for 45 GB+ quantized checkpoints.</span>
+        </div>
+        <label class="btn btn-primary file-trigger" for="file-input">Choose Local Model File</label>
+        <input id="file-input" class="sr-only" type="file" accept=".gguf,.safetensors,.json">
+      </div>
+
+      <div class="preset-bar" id="preset-bar" role="toolbar" aria-label="Scenario presets"></div>
+
+      <div class="bench-controls" aria-label="Live VRAM simulation controls">
+        <div class="control-group">
+          <label for="ctrl-context" class="control-label">Context Window</label>
+          <select id="ctrl-context" class="control-select">
+            <option value="4096">4K (4,096 tokens)</option>
+            <option value="8192">8K (8,192 tokens)</option>
+            <option value="32768">32K (32,768 tokens)</option>
+            <option value="131072" selected>128K (131,072 tokens)</option>
+            <option value="262144">256K (262,144 tokens)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="ctrl-kv" class="control-label">KV Cache Quant</label>
+          <select id="ctrl-kv" class="control-select">
+            <option value="FP16" selected>FP16 (2.00 B/elem)</option>
+            <option value="Q8_0">Q8_0 (1.06 B/elem)</option>
+            <option value="Q4_0">Q4_0 (0.56 B/elem)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="ctrl-quant" class="control-label">Weight Quant Override</label>
+          <select id="ctrl-quant" class="control-select">
+            <option value="AUTO" selected>Auto (Detected)</option>
+            <option value="FP16">FP16 (16.0 bpw)</option>
+            <option value="Q8_0">Q8_0 (8.5 bpw)</option>
+            <option value="Q6_K">Q6_K (6.56 bpw)</option>
+            <option value="Q4_K_M">Q4_K_M (4.85 bpw)</option>
+            <option value="Q3_K_M">Q3_K_M (3.90 bpw)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="ctrl-gpu" class="control-label">Target GPU</label>
+          <select id="ctrl-gpu" class="control-select">
+            <option value="24" selected>24GB RTX 3090 / 4090</option>
+            <option value="32">32GB RTX 5090</option>
+            <option value="48">48GB Mac Studio M4 Max</option>
+            <option value="80">80GB A100 / H100</option>
+            <option value="12">12GB RTX 4070 / Laptop</option>
+            <option value="96">96GB M4 Ultra (128GB)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="deck-grid">
+        <div class="editor-pane" id="fields">
+          <div class="editor-meta">
+            <label for="config-input" class="editor-label" id="payload-label">Model Artifact / Header Telemetry</label>
+            <div class="editor-pills">
+              <span class="meta-pill" id="format-pill">HF config.json</span>
+              <span class="meta-pill" id="slice-pill">0 B</span>
+            </div>
+          </div>
+          <div class="binary-banner is-hidden" id="binary-banner" aria-live="polite"></div>
+          <textarea id="config-input" class="config-textarea" rows="15" spellcheck="false" aria-label="HuggingFace config.json or model metadata payload"></textarea>
+        </div>
+
+        <aside class="control-pane" aria-label="Inspector execution and rule coverage">
+          <div class="run-box">
+            <button class="btn btn-primary" id="run" type="button">
+              <span>Inspect VRAM &amp; License</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <p class="run-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> · live telemetry recalculation · 0 B uploaded</p>
+            <div class="status-box" id="status" role="status" aria-live="polite">Ready to inspect GGUF, Safetensors, or config.json.</div>
+          </div>
+
+          <div class="rules-box">
+            <p class="eyebrow">7 Deterministic SARIF 2.1.0 Rules</p>
+            <ul class="rule-list">
+              <li><code>MODEL-FIT-001</code> Target GPU VRAM OOM overflow (T563)</li>
+              <li><code>MODEL-FIT-002</code> KV-cache dominates memory (&gt;50% or &gt;12 GB)</li>
+              <li><code>MODEL-FIT-003</code> Non-GQA full MHA KV memory tax</li>
+              <li><code>MODEL-LIC-004</code> Non-commercial license block (T557)</li>
+              <li><code>MODEL-LIC-005</code> Missing or unknown license metadata (T557)</li>
+              <li><code>MODEL-LIC-006</code> Restricted commercial / MAU / attribution terms</li>
+              <li><code>MODEL-HYG-007</code> Unquantized FP16/FP32 weights or RoPE overflow</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="result-stage" id="result" aria-label="VRAM telemetry, hardware fit matrix, and license diagnostics"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>T554 · GGUF &amp; Safetensors VRAM / License Inspector (v3.5.0 · absorbs T557 + T563)</span>
+      <span>100% Local &amp; Offline · Zero Dependencies · Strict CSP</span>
+      <a href="https://navigatorslab.com/GGUF-VRAM-Inspector">500 Command Board →</a>
+    </div>
+  </footer>
+
+  <noscript>This inspector runs 100% locally with JavaScript enabled.</noscript>
+  <script src="./logic.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

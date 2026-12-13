@@ -1,0 +1,8 @@
+gguf
+safetensors
+vram
+local-llm
+llama-cpp
+ai-licensing
+sarif
+local-first

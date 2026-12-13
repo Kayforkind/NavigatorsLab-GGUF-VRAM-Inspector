@@ -1,0 +1,14 @@
+{
+  "name": "500-model-inventory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "T554 Model Inventory — standalone local MVP",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
